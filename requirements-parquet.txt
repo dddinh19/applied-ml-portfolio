@@ -1,0 +1,3 @@
+# Optional real ESCI Parquet ingestion; not installed or tested in this session.
+-r requirements.txt
+pyarrow>=18,<25
