@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+*.csv
+*.zip
+*.parquet
+*.joblib
+*.pkl
+*.cbm
+data/
+models/
+catboost_info/
+artifacts/

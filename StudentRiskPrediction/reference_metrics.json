@@ -1,0 +1,131 @@
+{
+  "split": {
+    "unit": "enrollment",
+    "seed": 42,
+    "development": 21777,
+    "test": 5445,
+    "test_students_seen_in_development": 803
+  },
+  "development_baselines": [
+    {
+      "model": "CatBoost",
+      "cv_pr_auc": 0.7793427919465353,
+      "cv_roc_auc": 0.7979618959462303,
+      "cv_brier": 0.17785478733603824,
+      "cv_pr_auc_std": 0.005388172905710791
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_pr_auc": 0.7745895764303999,
+      "cv_roc_auc": 0.7920220264786589,
+      "cv_brier": 0.18010306001741286,
+      "cv_pr_auc_std": 0.006655377834968831
+    },
+    {
+      "model": "Neural Network",
+      "cv_pr_auc": 0.7703677523951594,
+      "cv_roc_auc": 0.7900641532979003,
+      "cv_brier": 0.18191960106431274,
+      "cv_pr_auc_std": 0.006866333826369938
+    },
+    {
+      "model": "Random Forest",
+      "cv_pr_auc": 0.7675009343030044,
+      "cv_roc_auc": 0.7890240886684471,
+      "cv_brier": 0.18230483180521753,
+      "cv_pr_auc_std": 0.006902802048005853
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_pr_auc": 0.7623227449435729,
+      "cv_roc_auc": 0.7848602396826552,
+      "cv_brier": 0.18397647104662718,
+      "cv_pr_auc_std": 0.006810329640445403
+    },
+    {
+      "model": "Dummy",
+      "cv_pr_auc": 0.4350461496073839,
+      "cv_roc_auc": 0.5,
+      "cv_brier": 0.24578099731917366,
+      "cv_pr_auc_std": 0.0
+    }
+  ],
+  "development_tuning": [
+    {
+      "model": "CatBoost",
+      "best_cv_pr_auc": 0.7802624219355558,
+      "best_cv_roc_auc": 0.7982915498091595,
+      "best_cv_brier": 0.1776320043453238,
+      "best_parameters": {
+        "random_strength": 1.0,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 7,
+        "iterations": 700,
+        "depth": 4
+      }
+    },
+    {
+      "model": "HistGradientBoosting",
+      "best_cv_pr_auc": 0.7769805215171862,
+      "best_cv_roc_auc": 0.7947010946989405,
+      "best_cv_brier": 0.17907278514603972,
+      "best_parameters": {
+        "classifier__min_samples_leaf": 40,
+        "classifier__max_leaf_nodes": 15,
+        "classifier__max_iter": 300,
+        "classifier__learning_rate": 0.05,
+        "classifier__l2_regularization": 1.0
+      }
+    }
+  ],
+  "development_calibration": [
+    {
+      "calibration": "none",
+      "pr_auc": 0.7800275665955863,
+      "roc_auc": 0.798199029840967,
+      "brier": 0.1776320043453238
+    },
+    {
+      "calibration": "sigmoid",
+      "pr_auc": 0.7795699970517836,
+      "roc_auc": 0.7981672775781443,
+      "brier": 0.17834634575226646
+    }
+  ],
+  "selection": {
+    "model": "CatBoost",
+    "parameters": {
+      "random_strength": 1.0,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 7,
+      "iterations": 700,
+      "depth": 4
+    },
+    "calibration": "none",
+    "threshold": 0.35
+  },
+  "test": {
+    "default": {
+      "ROC-AUC": 0.799203078779269,
+      "PR-AUC": 0.7743820727930627,
+      "Brier": 0.17865190386954563,
+      "Accuracy": 0.7313131313131314,
+      "Precision": 0.7280966767371602,
+      "Recall": 0.6103841283241874,
+      "F1": 0.6640642939150402,
+      "Predicted positive rate": 0.36473829201101926,
+      "At-risk prevalence": 0.4350780532598714
+    },
+    "development_f1": {
+      "ROC-AUC": 0.799203078779269,
+      "PR-AUC": 0.7743820727930627,
+      "Brier": 0.17865190386954563,
+      "Accuracy": 0.7017447199265381,
+      "Precision": 0.6252943155062227,
+      "Recall": 0.7847192908400169,
+      "F1": 0.6959940097341819,
+      "Predicted positive rate": 0.5460055096418733,
+      "At-risk prevalence": 0.4350780532598714
+    }
+  }
+}

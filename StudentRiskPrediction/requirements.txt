@@ -1,0 +1,6 @@
+numpy==2.2.6
+pandas==3.0.5
+scipy==1.13.1
+scikit-learn==1.9.0
+catboost==1.2.10
+joblib==1.5.3
