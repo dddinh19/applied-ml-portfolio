@@ -1,29 +1,25 @@
-# Applied ML Portfolio
+# Applied ML portfolio
 
-Five Python projects on photovoltaic characterization, student risk prediction, recommendation, product search and policy evaluation. All results come from offline experiments.
+Six independent projects cover photovoltaic characterization, causal explanations, recommendation, product search, student outcomes and offline policy evaluation. Each repository includes the methods, evidence and limitations of its experiment.
 
-| Project | What it does | What the evaluation found |
+## Device characterization and explainable AI
+
+| Project | Question | Evidence |
 | --- | --- | --- |
-| [SolarLab](SolarLab/) | Analyzes perovskite J–V data, fits a single-diode model and screens measurement anomalies. | Across 35 scans, [the analysis](SolarLab/#findings-from-the-bundled-measurements) showed a 21.2% drop in forward peak power density for one cell despite nearly unchanged fitted series resistance. |
-| [DiscoveryLab](DiscoveryLab/) | Ranks movies from rating history with popularity, collaborative filtering, and re-ranking. | [Rolling chronological experiments](DiscoveryLab/ROLLING_RESULTS.md) and the [fresh holdout](DiscoveryLab/FRESH_HOLDOUT_RESULTS.md) show why strong popularity baselines and uncertainty matter. |
-| [IntentSearch](IntentSearch/) | Retrieves products with BM25 and semantic models, then reranks candidates. | On a [held-out test set of 500 Amazon ESCI queries](IntentSearch/REAL_ESCI.md), the linear reranker improved judged NDCG@10 from 0.6953 to 0.7211 versus BM25. |
-| [Student Risk Prediction](StudentRiskPrediction/) | Predicts course failure or withdrawal from the first 35 days of activity in the Open University Learning Analytics Dataset. | CatBoost achieved [0.799 ROC AUC on 5,445 held-out enrollments](StudentRiskPrediction/reference_metrics.json). Lowering the threshold from 0.50 to 0.35 raised recall from 61.0% to 78.5% and reduced precision from 72.8% to 62.5%. |
-| [FeedbackLab](FeedbackLab/) | Compares off-policy estimators using simulation and randomized logged feedback. | On the [Open Bandit Dataset holdout](FeedbackLab/REAL_OBD.md), the learned policy did not show enough evidence to replace uniform random. |
+| [SolarLab](https://github.com/dddinh19/SolarLab) | How did perovskite solar cell performance change with outdoor aging? | [35 J–V scans](https://github.com/dddinh19/SolarLab#findings-from-the-bundled-measurements) show a 21.2% decrease in forward peak power density for one cell. Its fitted series resistance stayed near 2.2 Ω·cm². |
+| [CausalCounterfactuals](https://github.com/dddinh19/CausalCounterfactuals) | How can estimated feature relationships guide counterfactual explanations? | The [Applied Intelligence paper](https://doi.org/10.1007/s10489-025-06945-w) and [Adult example](https://github.com/dddinh19/CausalCounterfactuals/blob/main/source/main.py) combine DirectLiNGAM and a variational autoencoder with DiCE. |
 
-## Run locally
+## Search, recommendation and prediction
 
-**SolarLab** uses its own Python 3.11 environment. See [setup and sample results](SolarLab/#reproduce-the-analysis) for an offline dashboard and reproducible tests.
+| Project | Question | Evidence |
+| --- | --- | --- |
+| [DiscoveryLab](https://github.com/dddinh19/DiscoveryLab) | Does personalization outperform time-decayed popularity? | The personalized ranker improved observed NDCG@10 by 0.0225 for returning users in the [MovieLens holdout](https://github.com/dddinh19/DiscoveryLab/blob/main/DiscoveryLab/FRESH_HOLDOUT_RESULTS.md). The confidence interval included zero. |
+| [IntentSearch](https://github.com/dddinh19/IntentSearch) | How much does reranking improve product search? | For [500 held-out Amazon ESCI queries](https://github.com/dddinh19/IntentSearch/blob/main/IntentSearch/REAL_ESCI.md), judged NDCG@10 rose from 0.6953 with BM25 to 0.7211 with hybrid retrieval and linear reranking. |
+| [Student Risk Prediction](https://github.com/dddinh19/StudentRiskPrediction) | How does an early outreach threshold affect the alert workload? | On [5,445 held-out enrollments](https://github.com/dddinh19/StudentRiskPrediction/blob/main/reference_metrics.json), lowering the threshold raised recall from 61.0% to 78.5% and added 574 false positives. |
+| [FeedbackLab](https://github.com/dddinh19/FeedbackLab) | Does logged feedback justify advancing a learned recommendation policy? | The [Open Bandit Dataset study](https://github.com/dddinh19/FeedbackLab/blob/main/FeedbackLab/REAL_OBD.md) found insufficient evidence to replace the uniform policy. |
 
-**Student Risk Prediction** uses a separate Python 3.12 environment. Follow the [setup and reproduction instructions](StudentRiskPrediction/#reproduce-the-analysis) to run the tests, replay the selected model or repeat the full model comparison.
+## Earlier project versions
 
-**DiscoveryLab, IntentSearch and FeedbackLab** use Python 3.11. Run these commands from the root of the checkout.
+The directories below preserve the original combined checkout and links in earlier résumés. Use the independent repositories above for the latest setup instructions, tests and demos.
 
-```sh
-python3.11 -m venv .venv-ml
-.venv-ml/bin/python -m pip install -r requirements.txt
-./run.sh demo --quick
-./run.sh test
-./run.sh serve
-```
-
-The quick demo generates synthetic inputs and artifacts in the checkout. The server runs on localhost. See each project's notes for real-data reproduction, dataset sources, additional dependencies, and evaluation limits. SolarLab includes its public CC0 measurement file. The other projects provide data preparation instructions.
+[Original setup guide](https://github.com/dddinh19/applied-ml-portfolio/blob/058b0d231cfe8ad2a3131b03924f5ab407b89ceb/README.md#run-locally) · [SolarLab](SolarLab/) · [DiscoveryLab](DiscoveryLab/) · [IntentSearch](IntentSearch/) · [Student Risk Prediction](StudentRiskPrediction/) · [FeedbackLab](FeedbackLab/)
