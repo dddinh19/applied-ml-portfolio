@@ -1,0 +1,7 @@
+{
+  "min_ff": 0.70,
+  "min_r_sc": 600.0,
+  "max_abs_hi_pct": 3.0,
+  "max_power_loss_pct": 15.0,
+  "max_rmse": 0.5
+}

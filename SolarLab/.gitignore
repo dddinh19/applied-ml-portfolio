@@ -1,0 +1,15 @@
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+reports*/
+!reports/
+reports/*
+!reports/SolarLab.html
+!reports/scans.csv
+!reports/pairs.csv
+!reports/summary.json
+!reports/performance.csv
+!reports/trends.csv

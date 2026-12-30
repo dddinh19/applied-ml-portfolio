@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SolarLab · Device characterization</title>
+<style>{{styles.css}}</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#overview"><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><path fill="#006b61" d="M4 2h10L11 13H1zm12 0h12l-3 11H13zM1 15h10L8 26H0zm12 0h12l-3 11H10z"/></svg>SolarLab</a>
+  <nav><a href="#overview">Overview</a><a href="#explore">Scan explorer</a><a href="#register">Data</a><a href="#methods">Methods</a></nav>
+  <button onclick="window.print()">Print report</button>
+</div></header>
+<main id="overview">
+<noscript>Open this offline report in a browser with JavaScript enabled. CSV tables are also included in the project.</noscript>
+<div class="eyebrow" id="tag"></div>
+<h1>Device performance</h1>
+<p id="scope"></p>
+<div class="stats" id="stats"></div>
+<div class="grid">
+ <section>
+  <div class="row"><h2>Change over time</h2><div class="actions">
+   <select id="metric" aria-label="Trend metric"></select><select id="direction" aria-label="Trend direction"></select>
+  </div></div>
+  <div id="trendLegend" class="legend"></div><div id="trend"></div><p class="note" id="trendNote"></p>
+ </section>
+ <section><div class="row"><h2>Review triggers</h2><span class="tag REVIEW" id="reviewCount"></span></div>
+  <div id="flags"></div><p class="note">Counts cover both directions. A scan can trigger several checks. Select a reason to filter the data table.</p>
+ </section>
+</div>
+<div class="row heading" id="explore"><h2>Scan explorer</h2><div class="actions">
+ <select id="cell" aria-label="Cell"></select><select id="date" aria-label="Date"></select><select id="scan" aria-label="Scan direction"></select>
+</div></div>
+<div class="grid">
+ <section>
+  <div class="row"><h3 id="graphTitle">Current density</h3><div id="modes" class="actions">
+    <button data-mode="j">J–V</button><button data-mode="p">Power</button><button data-mode="r">Residual</button>
+  </div></div>
+  <div id="curveLegend" class="legend"></div><div id="curve"></div><p class="note" id="curveNote"></p>
+ </section>
+ <section aria-live="polite"><div class="row"><h3 id="identity"></h3><span id="status"></span></div>
+  <div class="facts" id="facts"></div><div id="reasons"></div><p class="note" id="recommend"></p>
+ </section>
+</div>
+<details><summary>Model fit, pair comparison and measurement checks</summary>
+ <div id="evidence" class="facts"></div><p class="note" id="details"></p></details>
+<details id="optics" hidden><summary>Matched luminescence measurements</summary><div id="photo"></div></details>
+<div class="row heading" id="register"><h2>Scan register</h2>
+ <div class="actions"><select id="device" aria-label="Filter cell"></select><select id="decision" aria-label="Filter status"></select>
+ <select id="reason" aria-label="Filter reason"></select><button id="reset">Reset</button></div>
+</div>
+<section class="data"><p id="count" class="note"></p>
+ <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<details id="rejects" hidden><summary>Rejected input records</summary><pre id="audit"></pre></details>
+<details id="sim" hidden><summary>Synthetic PL and EL images · separate from device data</summary>
+ <p>Open-circuit and short-circuit photoluminescence share a scale. Compare their brightness with electroluminescence before interpreting the relative PL drop.</p>
+ <img alt="Synthetic open and short circuit photoluminescence, quenching and electroluminescence maps" id="simImg">
+ <p>Regions B and C both lose 20% of their initial PL. B starts at 250 counts/ms and C starts at 1,000. This ratio alone cannot measure charge collection efficiency.</p>
+</details>
+<section id="methods"><h2>Methods and limitations</h2><div id="methodText"></div></section>
+<footer id="source"></footer>
+</main>
+<script id="data" type="application/json">{{payload}}</script>
+<script>{{app.js}}</script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "input": "outdoor_jvs.csv",
+  "sha256": "54916d022e850828a280c6cb72f5e0e292bbcbf5b998603e8ccaa589cac9d4e8",
+  "hzb_dataset": true,
+  "irradiance_mW_cm2": 100.0,
+  "irradiance_source": "HZB nominal 1 sun",
+  "expected_points": 141,
+  "n_points": 4935,
+  "n_scans": 35,
+  "n_cells": 3,
+  "n_dates": 6,
+  "n_rejected": 0,
+  "n_complete_pairs": 17,
+  "n_compared_pairs": 17,
+  "n_pairs": 18,
+  "n_fits": 35,
+  "n_image_sets": 0,
+  "n_matched_images": 0,
+  "image_demo": true,
+  "thresholds": {
+    "min_ff": 0.7,
+    "min_r_sc": 600.0,
+    "max_abs_hi_pct": 3.0,
+    "max_power_loss_pct": 15.0,
+    "max_rmse": 0.5
+  },
+  "decisions": {
+    "PASS": 14,
+    "REVIEW": 21,
+    "FAIL": 0
+  }
+}
